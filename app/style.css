@@ -1,0 +1,100 @@
+/* DealVerdict: a newsprint audit desk for Black Friday. Paper background, near-black
+   ink, one red for discounts and one green for verdicts. No web fonts, no images:
+   the whole first load is three small local files. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #faf6ef;
+  color: #1c1712;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+a { color: #1c1712; }
+a:hover { color: #b3261e; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* Masthead */
+.masthead { background: #17130e; color: #f5efe3; padding: 26px 0 20px; border-bottom: 5px solid #b3261e; }
+.masthead .kicker { margin: 0 0 4px; font-family: Arial, Helvetica, sans-serif; font-size: 12px; letter-spacing: 3px; color: #e8b64c; }
+.masthead h1 { margin: 0; font-size: 54px; line-height: 1; letter-spacing: -1px; }
+.masthead .tag { margin: 8px 0 0; font-size: 19px; font-style: italic; color: #e9e0cf; }
+.masthead .stats { margin: 12px 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 14px; }
+.masthead .stats strong { color: #e8b64c; }
+.masthead .checked-line { margin: 6px 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #c9bfa9; }
+
+/* Controls */
+.controls { max-width: 1180px; margin: 0 auto; padding: 18px 20px 4px; }
+.search-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.search-row input {
+  flex: 1 1 420px; padding: 11px 14px; font-size: 16px; font-family: Arial, Helvetica, sans-serif;
+  border: 2px solid #17130e; border-radius: 6px; background: #fff; color: #1c1712;
+}
+.count { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #6b6156; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
+.chip {
+  padding: 7px 13px; border: 1.5px solid #17130e; border-radius: 999px; background: #fff;
+  font-family: Arial, Helvetica, sans-serif; font-size: 13px; cursor: pointer; color: #1c1712;
+}
+.chip.on { background: #17130e; color: #f5efe3; }
+.selects { display: flex; gap: 18px; flex-wrap: wrap; margin: 12px 0 6px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; }
+.selects select { margin-left: 6px; padding: 6px 8px; font-size: 14px; border: 1.5px solid #17130e; border-radius: 5px; background: #fff; }
+
+/* Deal grid */
+.grid { max-width: 1180px; margin: 14px auto 10px; padding: 0 20px 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: #fff; border: 1px solid #d8cfbe; border-top: 4px solid #17130e; border-radius: 8px; padding: 14px 16px 16px; }
+.card h3 { margin: 8px 0 10px; font-size: 19px; line-height: 1.25; }
+.card h3 a { text-decoration: none; }
+.card-top { display: flex; justify-content: space-between; gap: 8px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+.cat { color: #b3261e; font-weight: bold; }
+.store { color: #6b6156; }
+.price-row { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.price { font-size: 30px; font-weight: bold; }
+.was { font-size: 16px; color: #8a7f72; text-decoration: line-through; }
+.pct { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; color: #fff; background: #b3261e; border-radius: 4px; padding: 2px 7px; }
+.save { margin: 2px 0 10px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #4c443a; }
+.verdict { display: inline-block; margin: 0 0 8px; padding: 4px 9px; border-radius: 4px; font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+.verdict.v0 { background: #14532d; color: #fff; }
+.verdict.v1 { background: #1e7d46; color: #fff; }
+.verdict.v2 { background: #e8b64c; color: #17130e; }
+.verdict.v3 { background: #e5ddd0; color: #5c5347; }
+.evidence { margin: 0 0 10px; font-size: 15px; font-style: italic; }
+.checked { margin: 0 0 12px; font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 1.5; color: #6b6156; }
+.buy {
+  display: inline-block; padding: 9px 14px; border-radius: 6px; background: #17130e; color: #f5efe3;
+  font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; text-decoration: none;
+}
+.buy:hover { background: #b3261e; color: #fff; }
+.buy.big { padding: 12px 20px; font-size: 16px; }
+.empty { max-width: 1180px; margin: 30px auto; padding: 0 20px; font-size: 18px; }
+
+/* Detail page */
+.detail { padding-top: 20px; }
+.detail h2 { font-size: 34px; line-height: 1.15; margin: 10px 0 14px; }
+.price-row.big .price { font-size: 44px; }
+.price-row.big .was { font-size: 22px; }
+.evidence.big { font-size: 18px; }
+.verdict.big { font-size: 14px; padding: 6px 12px; }
+.also { font-family: Arial, Helvetica, sans-serif; font-size: 14px; background: #f0e9d8; border-left: 4px solid #e8b64c; padding: 10px 12px; }
+.back { font-family: Arial, Helvetica, sans-serif; font-size: 14px; }
+.detail .grid { padding: 0; margin: 26px 0 10px; }
+
+/* Footer */
+.foot { border-top: 3px solid #17130e; margin-top: 26px; padding: 18px 0 30px; font-size: 14px; }
+.foot .small { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #6b6156; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .masthead h1 { font-size: 42px; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .masthead h1 { font-size: 36px; }
+  .masthead .tag { font-size: 16px; }
+  .detail h2 { font-size: 26px; }
+  .price-row.big .price { font-size: 36px; }
+}
